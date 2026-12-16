@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Anu Architecture: standardized 8-phase econometric project scaffold"
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+authors:
+  - name: "Anu Architecture contributors"
+repository-code: "https://github.com/andenick/anu-architecture"
+version: "2.2.1"
+license: MIT
+abstract: >-
+  An eight-phase project layout for econometric research. The scaffold keeps
+  the inputs, code, validation checks and outputs of one study together so
+  another researcher can follow and reproduce the work.
+keywords:
+  - econometrics
+  - data-pipeline
+  - reproducible-research
+  - python
