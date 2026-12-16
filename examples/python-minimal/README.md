@@ -9,7 +9,13 @@ public series: FRED INDPRO (Industrial Production Index).
 python run.py
 ```
 
-No API key required — uses FRED's public CSV download URL.
+The example downloads the current revision from FRED's public CSV service.
+It needs a network connection and works without an API key. To reproduce
+a result later, keep the raw download and record its retrieval date and hash.
+If the download fails, the example leaves loading incomplete.
+
+The example covers execution and basic validation. For independent
+review, see the [execution and evidence requirements](../../docs/SPEC.md#execution-and-evidence-requirements).
 
 ## What runs
 

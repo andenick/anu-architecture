@@ -4,7 +4,7 @@ Phase:   Loading
 Purpose: Fetch Industrial Production Index from FRED.
 Public Source: https://fred.stlouisfed.org/series/INDPRO
 Units:   Index, 2017=100
-Vintage: 2026-05-15
+Vintage: Current revision on the retrieval date
 """
 from pathlib import Path
 from urllib.request import urlopen

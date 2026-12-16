@@ -47,7 +47,7 @@ walkthrough.
 
 The table above is a summary. [`docs/THE_8_PHASES.md`](docs/THE_8_PHASES.md)
 is canonical for what each phase means; [`docs/SPEC.md`](docs/SPEC.md) is
-the full spec.
+the full spec, including [execution and evidence requirements](docs/SPEC.md#execution-and-evidence-requirements).
 
 ## Core principles
 

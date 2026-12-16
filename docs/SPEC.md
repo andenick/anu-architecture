@@ -30,6 +30,31 @@ Anu Architecture is a standardized, self-contained architecture for bespoke econ
 9. **Source Specification Before Code**: Before writing any L## or P## script, produce a Source Specification listing: variable name, source agency, table/series ID, units, frequency, URL, and date range. This is the contract the code must fulfill. Writing the code first and checking it against the source documentation afterwards reliably produces silent concept mismatches — in one unpublished internal pilot, roughly a fifth of the constructed series were affected. Treat that proportion as indicative of the failure mode, not as a measured benchmark: it comes from a single project and is not independently auditable.
 10. **No Proxies Without Justification**: If the exact source is unavailable, document why and what proxy is used. Proxies must be flagged in project_registry.json with `"proxy": true` and a justification. CPI is not PPI. Earnings is not compensation. Yield is not total return. Every concept substitution degrades faithfulness.
 
+## Execution and evidence requirements
+
+Keep raw inputs read-only. Save manual adjustments separately so a reader
+can trace a final observation back to the original file. For each source,
+record the version or retrieval date, file hash, units and transformations.
+If you lack access to a source, document the gap. Resume loading only when
+you have a verified copy or access to the documented source.
+
+An independent reviewer should inspect the source and identify the exact
+files they reviewed by hash. Record who did the work and which tools they
+used. Keep earlier attempts and repeat the affected checks when you change
+a file. The standalone CLI creates project scaffolding and runs mechanical
+checks. The full framework handles certification and STEP_LOG records.
+
+The generated Python runners and CLI look for phase scripts numbered 01
+through 99. They skip the 00 orchestrator so it cannot call itself. In
+Setup, the S prefix identifies a script.
+
+Before sharing an export, check the distribution rights for each series
+and variant. A code license does not grant distribution rights to the
+underlying data. Keep the complete audit trail internally and exclude
+restricted material from the public copy. The CLI's `audit` command checks
+reproducibility. Obtain the owner's approval separately for each delivery
+destination.
+
 ## When to Use
 
 - **Original econometric research**: Panel econometrics, time-series analysis, empirical testing
