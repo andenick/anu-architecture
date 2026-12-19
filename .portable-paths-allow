@@ -1,0 +1,13 @@
+[[allow]]
+path = "docs/PUBLIC_REPRODUCIBILITY.md"
+pattern = "Hardcoded local paths"
+reason = "Lists the generic Windows home prefix as an example of what the audit command flags; no real location"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tests/test_audit.py"
+pattern = "alice/project"
+reason = "Test fixture with a placeholder user, written to prove the audit flags hardcoded paths"
+owner = "repository-maintainer"
+review_by = 2027-06-30

@@ -150,7 +150,7 @@ Initial standalone release. Extracted from the Anu Framework v12.0
 
 ## Lineage
 
-- NickyData v1.0 (2026-04-05) — original spec for econometric data projects
-- NickyData v1.1 (2026-04-06) — added evolutionary versioning + assumptions register
+- Pre-release v1.0 (2026-04-05) — original spec for econometric data projects
+- Pre-release v1.1 (2026-04-06) — added evolutionary versioning + assumptions register
 - AnuData Architecture v2.0 (2026-05-09) — renamed and integrated into Anu Framework
 - Anu Architecture v2.1 (2026-05-15) — renamed for framework-name consistency; canonical BEA/BLS/FRED cache schemas documented

@@ -21,6 +21,13 @@ pip install -e .
 This makes the `anu-architecture` CLI available globally and lets you pull
 updates with `git pull`.
 
+## Setup
+
+1. Install: `pip install -e .`
+2. Copy `.env.example` to `.env` (the package reads no variables, so there is nothing to fill in).
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>`
+   for each item and exits 1 if a required one is missing.
+
 ## Quick start
 
 ```bash

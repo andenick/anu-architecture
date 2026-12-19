@@ -9,7 +9,7 @@
 
 # Anu Architecture
 
-*Lineage: NickyData v1.1 -> AnuData Architecture v2.0 (May 2026) -> Anu Architecture v2.1 (May 2026 — renamed for framework-name consistency).*
+*Lineage: pre-release v1.1 -> AnuData Architecture v2.0 (May 2026) -> Anu Architecture v2.1 (May 2026 — renamed for framework-name consistency).*
 
 *This document specifies the architecture, not a particular release of the tool. For the version you have installed, run `anu-architecture --version`; for what changed between releases, see [`../CHANGELOG.md`](../CHANGELOG.md).*
 
@@ -643,5 +643,5 @@ Every assumption should be revisited when versioning up.
 ---
 
 *Part of the [Anu Framework](https://github.com/andenick/anu-framework); maintained there and released standalone from this repository.*
-*Lineage: NickyData v1.0 (2026-04-05) -> NickyData v1.1 (2026-04-06) -> AnuData v2.0 (2026-05-09) -> Anu Architecture v2.1 (2026-05-15)*
+*Lineage: pre-release v1.0 (2026-04-05) -> pre-release v1.1 (2026-04-06) -> AnuData v2.0 (2026-05-09) -> Anu Architecture v2.1 (2026-05-15)*
 *First application: an applied research project (2026-04-05)*
