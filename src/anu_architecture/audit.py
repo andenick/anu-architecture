@@ -69,7 +69,12 @@ def run_audit(project: Path, strict: bool = False) -> int:
     project = project.resolve()
     findings: list[tuple[str, str, str]] = []  # (severity, path, message)
 
-    for code_file in _scanned_files(project):
+    files = _scanned_files(project)
+    if not files and not (project / "project_registry.json").is_file():
+        typer.echo("[anu-architecture audit] No source files or registry to audit.", err=True)
+        return 2
+
+    for code_file in files:
         rel = code_file.relative_to(project).as_posix()
         text = code_file.read_text(encoding="utf-8", errors="ignore")
 
@@ -82,8 +87,8 @@ def run_audit(project: Path, strict: bool = False) -> int:
 
         # FAIL: random in data construction — code/<phase>/ only, never
         # analysis/, exploration/, utils/ or the root orchestrator.
-        parent = code_file.parent
-        if parent.parent.name == "code" and parent.name in DATA_CONSTRUCTION_PHASES:
+        parts = code_file.relative_to(project).parts
+        if len(parts) >= 3 and parts[0] == "code" and parts[1] in DATA_CONSTRUCTION_PHASES:
             for m in RANDOM_RE.finditer(text):
                 line_no = text[:m.start()].count("\n") + 1
                 msg = f"L{line_no}: random call in data-construction phase: {m.group(0)}"

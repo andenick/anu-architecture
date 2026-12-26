@@ -121,3 +121,25 @@ def test_random_outside_data_construction_is_allowed(tmp_path):
     (proj / "utils" / "helpers.py").write_text(
         "import numpy as np\nx = np.random.rand(10)\n")
     assert run_audit(proj, strict=True) == 0
+
+
+def test_missing_project_or_empty_input_is_not_clean(tmp_path, capsys):
+    for root in (tmp_path / "missing", tmp_path):
+        assert run_audit(root, strict=True) == 2
+        assert "CLEAN" not in capsys.readouterr().out
+
+
+def test_random_in_nested_data_construction_fails(tmp_path):
+    proj = _make_proj(tmp_path)
+    helper = proj / "code" / "processing" / "helpers" / "draw.py"
+    helper.parent.mkdir()
+    helper.write_text("x = np.random.rand(10)\n")
+    assert run_audit(proj, strict=True) == 1
+
+
+def test_random_in_analysis_nested_like_a_phase_is_allowed(tmp_path):
+    proj = _make_proj(tmp_path)
+    helper = proj / "code" / "analysis" / "code" / "processing" / "draw.py"
+    helper.parent.mkdir(parents=True)
+    helper.write_text("x = np.random.rand(10)\n")
+    assert run_audit(proj, strict=True) == 0

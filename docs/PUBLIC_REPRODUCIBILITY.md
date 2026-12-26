@@ -84,6 +84,10 @@ The `np.random` check is narrower still: it applies only to
 `code/{setup,loading,processing,validation,manual}`, because randomness in
 `analysis/` and `exploration/` is legitimate.
 
+This rule also covers nested helpers within each construction phase.
+If the target has no eligible source files and no registry, the audit returns
+exit code 2. Inspect the project path before treating the result as a pass.
+
 Run it before every release:
 
 ```bash
